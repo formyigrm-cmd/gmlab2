@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: gmlab
+    runtime: python
+    plan: free
+    buildCommand: python build_2k.py || true     # rebuilds data/league.json if it is missing; harmless if it already exists
+    startCommand: python server.py               # server.py reads the port from $PORT and listens on 0.0.0.0
